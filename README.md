@@ -16,7 +16,7 @@ Die Erweiterung bringt drei Kategorien mit. Sie stehen in der Werkzeugleiste dir
 2. Im Zahnrad-Menü **Erweiterungen** wählen.
 3. `https://github.com/karlgerd/nezha-microbit-maze` in die Suche einfügen und die Erweiterung auswählen.
 
-Eine bestimmte Version lädt man, indem man das Tag anhängt, z. B. `https://github.com/karlgerd/nezha-microbit-maze#v1.2.1`. Es wird empfohlen, immer mit der aktuellsten Version zu arbeiten.
+Eine bestimmte Version lädt man, indem man das Tag anhängt, z. B. `https://github.com/karlgerd/nezha-microbit-maze#v1.2.2`. Es wird empfohlen, immer mit der aktuellsten Version zu arbeiten.
 
 ## Hardware
 
@@ -27,13 +27,13 @@ Eine bestimmte Version lädt man, indem man das Tag anhängt, z. B. `https://git
 * Adafruit TCS3430 Farbsensor (X, Y, Z)
 * Grove OLED Display 128x64 (SSD1315 / SSD1306)
 * Grove RGB-LED-Ring mit 20 LEDs (WS2813) als Unterbodenbeleuchtung
-* optional: Micro-Servo an J1–J4
+* optional: Micro-Servo an J2–J4 (J1 gehört dem LED-Ring)
 
 ### Verkabelung
 
 1. **ToF-Sensoren** haben alle dieselbe I2C-Adresse (`0x29`). Sie kommen deshalb an die Ports 0–5 des **Pa.Hub**, jeder an einen eigenen Port. Der Pa.Hub steckt an einem I2C-Anschluss des Nezha-Boards.
 2. **Farbsensor** (Adresse `0x39`) und **OLED-Display** (Adresse `0x3C`) kommen direkt an freie I2C-Anschlüsse des Nezha-Boards.
-3. **LED-Ring** an einen J-Port, **Servo** an einen anderen J-Port.
+3. **LED-Ring** immer an **J1**, **Servo** an J2, J3 oder J4.
 4. **Motoren** an M1–M4. Welcher Motor wo sitzt, legt der Konfigurationsblock fest.
 5. Der micro:bit wird so eingebaut, dass der **USB-Anschluss nach vorne** zeigt. Sonst sind bergauf und bergab vertauscht.
 
@@ -47,9 +47,9 @@ Eine bestimmte Version lädt man, indem man das Tag anhängt, z. B. `https://git
 | J3 | GND | VCC | P14 | P13 |
 | J4 | GND | VCC | P16 | P15 |
 
-* **Grove-Geräte** (z. B. der LED-Ring) werden über Adapterkabel angeschlossen, bei denen das Signal an **Pin 4** ankommt. Die Erweiterung nutzt für den Ring deshalb P1, P2, P13 und P15.
+* Der **LED-Ring** gehört an **J1**. Er bekommt das gleiche Kabel wie die I2C-Geräte: Die Signaladern (Weiß und Gelb) sind getauscht. Das Signal liegt damit an **P8**. Mit einem ungetauschten Kabel bleibt der Ring dunkel.
 * Der **Servo** bekommt ein eigenes Kabel mit dem Signal an **Pin 3**. Die Erweiterung nutzt dafür P8, P12, P14 und P16.
-* Der **Farbsensor** hat einen STEMMA-QT-Stecker mit der Reihenfolge GND, V+, SDA, SCL. Am Nezha-Board ist es GND, VCC, SCL, SDA. Im Adapterkabel müssen **SDA und SCL gekreuzt** sein.
+* Der **Farbsensor** hat einen STEMMA-QT-Stecker mit der Reihenfolge GND, V+, SDA, SCL. Am Nezha-Board ist es GND, VCC, SCL, SDA. Im Adapterkabel müssen **SDA und SCL gekreuzt** sein. Dasselbe gilt für die Grove-I2C-Geräte (Pa.Hub, ToF-Sensoren, Display).
 
 ## Erstes Programm
 
@@ -84,7 +84,7 @@ basic.forever(function () {
 | `fahre … ms mit … % links und … % rechts` | Kurvenfahrt für eine bestimmte Zeit. |
 | `drehe auf der Stelle um … °` / `… ms` | Dreht nach links oder rechts. |
 | `Winkel von Motor …` / `setze Winkel … auf 0` | Encoder: Wie weit hat sich ein Rad gedreht? |
-| `setze Servo an Port … auf … °` | Stellt einen Servo an J1–J4 (z. B. für einen Rescue-Kit-Abwurf). |
+| `setze Servo an Port … auf … °` | Stellt einen Servo an J1–J4, neben dem LED-Ring nur an J2–J4 (z. B. für einen Rescue-Kit-Abwurf). |
 
 Positive Leistung bedeutet immer vorwärts. Die linken Motoren sind spiegelverkehrt montiert und werden intern invertiert, deshalb muss man im Programm nichts umdrehen.
 
@@ -98,7 +98,7 @@ Positive Leistung bedeutet immer vorwärts. Die linken Motoren sind spiegelverke
 | `Abstand in mm an Port …` | Abstand in mm. **9999** = kein Hindernis in Reichweite, **-1** = Sensor antwortet nicht. |
 | `initialisiere Farbsensor mit Verstärkung … Messzeit … ms` | Gehört in „beim Start“. Standard: 16x und 100 ms. Höhere Verstärkung und längere Messzeit ergeben größere Werte. |
 | `Farbwert ⟨X / Y / Z⟩` | Aktueller Messwert. X entspricht grob dem Rotanteil, Y der Helligkeit, Z dem Blauanteil. Der größte mögliche Wert hängt von der Messzeit ab (bei 100 ms ca. 36 800, höchstens 65 535). Der Sensor misst fortlaufend, ein neuer Wert liegt jeweils nach der Messzeit vor. |
-| `initialisiere LED-Ring an Port …` | Gehört in „beim Start“. Der Ring hat 20 LEDs. |
+| `initialisiere LED-Ring an J1` | Gehört in „beim Start“. Der Ring muss an J1 angeschlossen sein. Der Ring hat 20 LEDs. |
 | `Beleuchtung: … LEDs mit R … G … B …` | Schaltet die angegebene Anzahl LEDs gleichmäßig verteilt ein, z. B. bei 5 jede vierte. Die Helligkeit ergibt sich aus den Farbwerten 0–255. |
 | `Beleuchtung aus` | Schaltet alle LEDs aus. |
 | `wenn bergab` / `wenn bergauf (mehr als … °)` | Löst aus, wenn die Neigung **1 Sekunde** lang anliegt. |

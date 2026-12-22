@@ -5,16 +5,13 @@
 //% groups='["ToF-Abstandssensor", "Farbsensor", "Beleuchtung", "Neigung"]'
 namespace sensoren {
 
-    /** J-Ports des Nezha-Boards für Grove-Geräte: Signal an Pin 4 des Ports. */
+    /**
+     * Anschluss des LED-Rings: immer J1. Mit den Kabeln der Roboter (Weiß und Gelb getauscht, wie bei I2C)
+     * liegt das Signal an P8.
+     */
     export enum GrovePort {
         //% block="J1"
-        J1 = DigitalPin.P1,
-        //% block="J2"
-        J2 = DigitalPin.P2,
-        //% block="J3"
-        J3 = DigitalPin.P13,
-        //% block="J4"
-        J4 = DigitalPin.P15
+        J1 = DigitalPin.P8
     }
 
     export enum Verstaerkung {
@@ -123,16 +120,15 @@ namespace sensoren {
     // ==========================================
 
     /**
-     * Initialisiert den LED-Ring (20 LEDs) an einem J-Port und schaltet ihn aus.
-     * Gehört in "beim Start". Das Signal liegt an Pin 4 des Ports
-     * (J1 = P1, J2 = P2, J3 = P13, J4 = P15).
+     * Initialisiert den LED-Ring (20 LEDs) und schaltet ihn aus. Gehört in "beim Start".
+     * Der Ring muss an J1 angeschlossen sein. J1 ist dann für den Servo nicht mehr frei.
      */
     //% blockId=nezhamaze_ring_init
-    //% block="initialisiere LED-Ring an Port $port"
-    //% port.defl=sensoren.GrovePort.J1
+    //% block="initialisiere LED-Ring an J1"
     //% group="Beleuchtung" weight=40
-    export function initialisiereLedRing(port: GrovePort): void {
-        nezhaLedRing.init(<number>port);
+    export function initialisiereLedRing(port?: GrovePort): void {
+        // "port" steht nicht mehr im Block, ältere Programme übergeben ihn noch
+        nezhaLedRing.init(<number>GrovePort.J1);
     }
 
     /**

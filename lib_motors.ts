@@ -14,6 +14,11 @@ namespace nezhaMotorDriver {
     // Aktuelle Geschwindigkeit der geregelten Bewegungen in °/s (0-900)
     let regulatedSpeedDegPerSec = 900;
 
+    // Werden mehrere Motoren direkt nacheinander gestoppt, liefert das Board kurz danach noch alte Winkel.
+    // 200 ms sind am Roboter erprobt.
+    const WAIT_AFTER_STOP_MS = 200;
+    let lastStopMs = -WAIT_AFTER_STOP_MS;
+
     function send(motor: number, b3: number, cmd: number, b5: number, b6: number, b7: number): void {
         let buf = pins.createBuffer(8);
         buf[0] = 0xFF;
@@ -37,6 +42,7 @@ namespace nezhaMotorDriver {
     /** Stoppt einen Motor. */
     export function stop(motor: number): void {
         send(motor, 0x00, 0x5F, 0x00, 0xF5, 0x00);
+        lastStopMs = input.runningTime();
     }
 
     /** Legt die Geschwindigkeit für geregelte Bewegungen fest (0-100 %). */
@@ -63,6 +69,8 @@ namespace nezhaMotorDriver {
 
     /** Liest den fortlaufenden Encoder-Wert eines Motors in Grad. */
     export function readAngle(motor: number): number {
+        let rest = lastStopMs + WAIT_AFTER_STOP_MS - input.runningTime();
+        if (rest > 0) basic.pause(rest);
         control.waitMicros(4000);
         send(motor, 0x00, 0x46, 0x00, 0xF5, 0x00);
         control.waitMicros(4000);

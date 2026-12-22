@@ -120,12 +120,12 @@ namespace motoren {
 
     /**
      * Korrekturfaktor für Drehungen um eine Gradzahl. Größer als 1, wenn der Roboter zu wenig dreht.
-     * @param faktor Korrekturfaktor, z. B. 1.28
+     * @param faktor Korrekturfaktor, z. B. 1.65
      */
     //% blockId=nezhamaze_config_slip
     //% block="setze Dreh-Korrekturfaktor auf $faktor"
     //% group="Konfiguration" weight=75
-    //% faktor.defl=1.28
+    //% faktor.defl=1.65
     export function setzeDrehKorrektur(faktor: number): void {
         schlupfFaktor = Math.max(0.1, faktor);
     }
@@ -236,7 +236,7 @@ namespace motoren {
     //% block="drehe auf der Stelle um $grad ° nach $richtung mit $leistung % Leistung"
     //% group="Fahren (blockierend)" weight=80
     //% grad.defl=90
-    //% leistung.min=1 leistung.max=100 leistung.defl=50
+    //% leistung.min=1 leistung.max=100 leistung.defl=30
     export function dreheGrad(grad: number, richtung: Richtung, leistung: number): void {
         if (grad <= 0) return;
         let bogenCm = (grad / 360) * Math.PI * drehdurchmesserCm * schlupfFaktor;

@@ -5,7 +5,7 @@ anzeige.initialisiereDisplay()
 motoren.konfiguriere4Motoren(motoren.Motor.M1, motoren.Motor.M2, motoren.Motor.M3, motoren.Motor.M4)
 motoren.konfiguriere2Motoren(motoren.Motor.M1, motoren.Motor.M2)
 motoren.setzeFahrzeuggeometrie(17.59, 14.5, 9.3)
-motoren.setzeDrehKorrektur(1.28)
+motoren.setzeDrehKorrektur(1.65)
 
 sensoren.initialisiereToF(0)
 sensoren.initialisiereFarbsensor(sensoren.Verstaerkung.X16, 100)

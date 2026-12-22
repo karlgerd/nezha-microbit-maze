@@ -16,7 +16,7 @@ Die Erweiterung bringt drei Kategorien mit. Sie stehen in der Werkzeugleiste dir
 2. Im Zahnrad-Menü **Erweiterungen** wählen.
 3. `https://github.com/karlgerd/nezha-microbit-maze` in die Suche einfügen und die Erweiterung auswählen.
 
-Eine bestimmte Version lädt man, indem man das Tag anhängt, z. B. `https://github.com/karlgerd/nezha-microbit-maze#v1.2.2`. Es wird empfohlen, immer mit der aktuellsten Version zu arbeiten.
+Eine bestimmte Version lädt man, indem man das Tag anhängt, z. B. `https://github.com/karlgerd/nezha-microbit-maze#v1.2.3`. Es wird empfohlen, immer mit der aktuellsten Version zu arbeiten.
 
 ## Hardware
 
@@ -133,7 +133,7 @@ Treten Fehler nur nach dem Aufspielen eines Programms auf, hilft es oft, den Rob
 
 1. **Radumfang messen:** Den Roboter mit `fahre 5 Umdrehungen` fahren lassen, die Strecke messen und durch 5 teilen.
 2. **Abstände messen:** Den Abstand links–rechts (Radmitte zu Radmitte) und bei 4 Motoren den Abstand vorne–hinten (Achse zu Achse) messen. Bei 2 Motoren für vorne–hinten `0` eintragen.
-3. **Korrekturfaktor bestimmen:** Mit Faktor `1` den Block `drehe 360 °` ausführen. Dreht der Roboter nur 280°, ist der Faktor 360 / 280 ≈ 1,29. Den Wert so lange anpassen, bis die Drehung stimmt. Er hängt stark vom Untergrund ab.
+3. **Korrekturfaktor bestimmen:** Den Faktor `1.65` einstellen, viermal um 90° drehen und die Abweichung von der Ausgangsrichtung messen. Der neue Faktor ist alter Faktor × 360 / tatsächlich gedrehte Gradzahl. Fehlen z. B. 20°, ist er 1.65 × 360 / 340 ≈ 1.75. So lange wiederholen, bis die Drehung stimmt. Der Faktor gilt nur für denselben Untergrund und dieselbe Leistung. Mit wenig Leistung (z. B. 30 %) rutschen die Räder weniger durch.
 
 Die blockierenden Fahrbefehle (`Umdrehungen`, `cm`, `°`) nutzen die Positionsregelung der Nezha-Motoren. Wie lange das Programm wartet, wird aus Weg und Geschwindigkeit geschätzt, plus 0,5 s Reserve.
 
